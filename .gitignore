@@ -4,3 +4,12 @@ out
 .config
 .config.old
 klippy/.version
+
+# The software factory: secret files are never committed.
+.env
+.env.*
+*.env
+*.pem
+*.key
+credentials.json
+.DS_Store
