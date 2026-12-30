@@ -6,6 +6,15 @@ import unittest
 from scripts.check_backlog import check, tracked
 
 
+def source(name, root=Path.cwd()):
+    path = root / name
+    if not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f'path escapes checkout: {name}')
+    if not path.is_file():
+        raise FileNotFoundError(name)
+    return path
+
+
 def syntax():
     paths = tracked('klippy', 'scripts', 'test/factory')
     sources = sorted(p for p in paths if p.endswith('.py')
@@ -13,7 +22,7 @@ def syntax():
     if not sources:
         raise ValueError('no sources')
     for path in sources:
-        compile(Path(path).read_bytes(), path, 'exec')
+        compile(source(path).read_bytes(), path, 'exec')
     return f'{len(sources)} Python sources'
 
 
