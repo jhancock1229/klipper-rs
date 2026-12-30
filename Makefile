@@ -4,6 +4,16 @@
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
 
+factory_goals := ci-fast ci ci-full run smoke
+ifneq ($(filter $(factory_goals),$(MAKECMDGOALS)),)
+ifneq ($(filter-out $(factory_goals),$(MAKECMDGOALS)),)
+$(error Cannot mix factory and firmware goals)
+endif
+PYTHON ?= python3.14
+.PHONY: $(factory_goals)
+$(factory_goals):
+	$(PYTHON) -B -m scripts.factory $@
+else
 # Output directory
 OUT=out/
 
@@ -132,3 +142,4 @@ distclean: clean
 	$(Q)rm -f .config .config.old
 
 -include $(OUT)*.d $(patsubst %,$(OUT)%/*.d,$(dirs-y))
+endif
