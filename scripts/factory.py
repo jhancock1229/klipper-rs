@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import unittest
 
-from scripts.check_backlog import tracked
+from scripts.check_backlog import check, tracked
 
 
 def syntax():
@@ -28,5 +28,6 @@ def tests():
 if __name__ == '__main__':
     if sys.argv[1] != 'ci-fast':
         sys.exit('FAIL unsupported goal')
+    print('PASS backlog', check())
     print('PASS syntax', syntax())
     print('PASS unit', tests())

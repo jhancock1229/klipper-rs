@@ -66,6 +66,96 @@
 | 62 | 063-extension-adapters3 | Stage Rust extension adapters (safe_z_home, smart_effector, static_digital_output, statistics, trigger_analog) | 062-extension-adapters2 | Paired batch and module replay match outputs and MCU bytes | L | |
 | 63 | 064-extension-adapters4 | Stage Rust extension adapters (z_thermal_adjust) | 063-extension-adapters3 | Paired batch and module replay match outputs and MCU bytes | M | |
 | 64 | 065-switch-host | Enable verified host candidates | 064-extension-adapters4 | Full parity gate passes before and after selection | S | |
+| 65 | 066-firmware-abi | Stage Rust firmware ABI | 065-switch-host | Simulator replay matches reference events and wire bytes | L | |
+| 66 | 067-command-codec | Stage Rust command codec | 066-firmware-abi | Simulator replay matches reference events and wire bytes | L | |
+| 67 | 068-scheduler | Stage Rust scheduler | 067-command-codec | Simulator replay matches reference events and wire bytes | M | |
+| 68 | 069-trigger-timing | Stage Rust trigger timing | 068-scheduler | Simulator replay matches reference events and wire bytes | L | |
+| 69 | 070-pin-commands | Stage Rust pin commands | 069-trigger-timing | Simulator replay matches reference events and wire bytes | L | |
+| 70 | 071-spi-commands | Stage Rust SPI commands | 070-pin-commands | Simulator replay matches reference events and wire bytes | M | |
+| 71 | 072-i2c-commands | Stage Rust I2C commands | 071-spi-commands | Simulator replay matches reference events and wire bytes | M | |
+| 72 | 073-sd-and-uart | Stage Rust SD and UART | 072-i2c-commands | Simulator replay matches reference events and wire bytes | M | |
+| 73 | 074-sensor-buffers | Stage Rust sensor buffers | 073-sd-and-uart | Simulator replay matches reference events and wire bytes | M | |
+| 74 | 075-sensor-sampling1 | Stage Rust sensor sampling (sensor_ads1220, sensor_ads131m0x, sensor_adxl345, sensor_angle, sensor_bmi160) | 074-sensor-buffers | Simulator replay matches reference events and wire bytes | L | |
+| 75 | 076-sensor-sampling2 | Stage Rust sensor sampling (sensor_cs1237, sensor_hx71x, sensor_icm20948, sensor_ldc1612, sensor_lis2dw) | 075-sensor-sampling1 | Simulator replay matches reference events and wire bytes | L | |
+| 76 | 077-sensor-sampling3 | Stage Rust sensor sampling (sensor_mpu9250, thermocouple) | 076-sensor-sampling2 | Simulator replay matches reference events and wire bytes | M | |
+| 77 | 078-panel-io | Stage Rust panel IO | 077-sensor-sampling3 | Simulator replay matches reference events and wire bytes | L | |
+| 78 | 079-generic-runtime1 | Stage Rust generic runtime (alloc, crc16_ccitt, gpio, io, irq) | 078-panel-io | Simulator replay matches reference events and wire bytes | L | |
+| 79 | 080-generic-runtime2 | Stage Rust generic runtime (misc, pgm) | 079-generic-runtime1 | Simulator replay matches reference events and wire bytes | M | |
+| 80 | 081-arm-startup1 | Stage Rust ARM startup (armcm_boot, armcm_boot, armcm_irq, armcm_link.lds, armcm_reset) | 080-generic-runtime2 | Simulator replay matches reference events and wire bytes | L | |
+| 81 | 082-arm-startup2 | Stage Rust ARM startup (armcm_reset) | 081-arm-startup1 | Simulator replay matches reference events and wire bytes | M | |
+| 82 | 083-timer-irq | Stage Rust timer IRQ | 082-arm-startup2 | Simulator replay matches reference events and wire bytes | M | |
+| 83 | 084-can-framing | Stage Rust CAN framing | 083-timer-irq | Simulator replay matches reference events and wire bytes | M | |
+| 84 | 085-usb-endpoints1 | Stage Rust USB endpoints (usb_canbus, usb_cdc, usb_cdc, usb_cdc_ep, usbstd) | 084-can-framing | Simulator replay matches reference events and wire bytes | L | |
+| 85 | 086-usb-endpoints2 | Stage Rust USB endpoints (usbstd_cdc) | 085-usb-endpoints1 | Simulator replay matches reference events and wire bytes | M | |
+| 86 | 087-serial-irq | Stage Rust serial IRQ | 086-usb-endpoints2 | Simulator replay matches reference events and wire bytes | M | |
+| 87 | 088-host-simulator1 | Stage Rust host simulator (Kconfig, Makefile, gpio, main, serial) | 087-serial-irq | Simulator replay matches reference events and wire bytes | L | |
+| 88 | 089-host-simulator2 | Stage Rust host simulator (timer) | 088-host-simulator1 | Simulator replay matches reference events and wire bytes | M | |
+| 89 | 090-switch-simulator | Enable verified simulator candidates | 089-host-simulator2 | Full parity gate passes before and after selection | S | |
+| 90 | 091-linux-startup1 | Stage Rust linux process startup (Kconfig, Makefile, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | M | |
+| 91 | 092-linux-timers1 | Stage Rust linux process timers (hard_pwm.c, timer.c, watchdog.c) | 091-linux-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 92 | 093-linux-buses1 | Stage Rust linux process buses (i2c.c, spidev.c) | 092-linux-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 93 | 094-linux-transport1 | Stage Rust linux process transport (console.c) | 093-linux-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 94 | 095-linux-drivers1 | Stage Rust linux process drivers (analog.c, gpio.c, gpio.h, pca9685.c, sensor_ds18b20.c) | 094-linux-transport1 | Kconfig builds link and simulated register traces match | L | |
+| 95 | 096-switch-linux | Enable verified linux candidates | 095-linux-drivers1 | Full parity gate passes before and after selection | S | |
+| 96 | 097-avr-startup1 | Stage Rust avr ATmega AT90USB LGT8F startup (Kconfig, Makefile, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | M | |
+| 97 | 098-avr-timers1 | Stage Rust avr ATmega AT90USB LGT8F timers (hard_pwm.c, irq.h, timer.c, watchdog.c) | 097-avr-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 98 | 099-avr-buses1 | Stage Rust avr ATmega AT90USB LGT8F buses (i2c.c, spi.c) | 098-avr-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 99 | 100-avr-transport1 | Stage Rust avr ATmega AT90USB LGT8F transport (serial.c, usbserial.c) | 099-avr-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 100 | 101-avr-drivers1 | Stage Rust avr ATmega AT90USB LGT8F drivers (adc.c, gpio.c, gpio.h, pgm.h) | 100-avr-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 101 | 102-switch-avr | Enable verified avr candidates | 101-avr-drivers1 | Full parity gate passes before and after selection | S | |
+| 102 | 103-ar100-startup1 | Stage Rust ar100 A64 startup (Kconfig, Makefile, ar100.ld, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
+| 103 | 104-ar100-timers1 | Stage Rust ar100 A64 timers (timer.c, timer.h) | 103-ar100-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 104 | 105-ar100-transport1 | Stage Rust ar100 A64 transport (serial.c, serial.h) | 104-ar100-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 105 | 106-ar100-drivers1 | Stage Rust ar100 A64 drivers (gpio.c, gpio.h, util.c, util.h) | 105-ar100-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 106 | 107-switch-ar100 | Enable verified ar100 candidates | 106-ar100-drivers1 | Full parity gate passes before and after selection | S | |
+| 107 | 108-pru-startup1 | Stage Rust pru BeagleBone startup (Kconfig, Makefile, internal.h, main.c, pru.lds) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
+| 108 | 109-pru-drivers1 | Stage Rust pru BeagleBone drivers (adc.c, gpio.c, gpio.h, intc_map_0.h, pru0.c) | 108-pru-startup1 | Kconfig builds link and simulated register traces match | L | |
+| 109 | 110-pru-drivers2 | Stage Rust pru BeagleBone drivers (resource_table.h) | 109-pru-drivers1 | Kconfig builds link and simulated register traces match | M | |
+| 110 | 111-switch-pru | Enable verified pru candidates | 110-pru-drivers2 | Full parity gate passes before and after selection | S | |
+| 111 | 112-atsam-startup1 | Stage Rust atsam SAM3 SAM4 SAME70 startup (Kconfig, Makefile, internal.h, main.c, sam4_cache.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
+| 112 | 113-atsam-startup2 | Stage Rust atsam SAM3 SAM4 SAME70 startup (sam4s_sysinit.c, same70_link.lds.S, same70_sysinit.c) | 112-atsam-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 113 | 114-atsam-timers1 | Stage Rust atsam SAM3 SAM4 SAME70 timers (hard_pwm.c) | 113-atsam-startup2 | Kconfig builds link and simulated register traces match | M | |
+| 114 | 115-atsam-buses1 | Stage Rust atsam SAM3 SAM4 SAME70 buses (i2c.c, same70_i2c.h, spi.c) | 114-atsam-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 115 | 116-atsam-transport1 | Stage Rust atsam SAM3 SAM4 SAME70 transport (fdcan.c, sam3_usb.c, sam4_usb.c, same70_usb.h, serial.c) | 115-atsam-buses1 | Kconfig builds link and simulated register traces match | L | |
+| 116 | 117-atsam-drivers1 | Stage Rust atsam SAM3 SAM4 SAME70 drivers (adc.c, chipid.c, gpio.c, gpio.h, sam4e_afec.c) | 116-atsam-transport1 | Kconfig builds link and simulated register traces match | L | |
+| 117 | 118-atsam-drivers2 | Stage Rust atsam SAM3 SAM4 SAME70 drivers (same70_afec.h) | 117-atsam-drivers1 | Kconfig builds link and simulated register traces match | M | |
+| 118 | 119-switch-atsam | Enable verified atsam candidates | 118-atsam-drivers2 | Full parity gate passes before and after selection | S | |
+| 119 | 120-atsamd-startup1 | Stage Rust atsamd SAMC21 SAMD21 SAMD51 SAME5x startup (Kconfig, Makefile, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | M | |
+| 120 | 121-atsamd-timers1 | Stage Rust atsamd SAMC21 SAMD21 SAMD51 SAME5x timers (clock.c, hard_pwm.c, samc21_clock.c, samd51_clock.c, samd51_watchdog.c) | 120-atsamd-startup1 | Kconfig builds link and simulated register traces match | L | |
+| 121 | 122-atsamd-timers2 | Stage Rust atsamd SAMC21 SAMD21 SAMD51 SAME5x timers (timer.c, watchdog.c) | 121-atsamd-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 122 | 123-atsamd-buses1 | Stage Rust atsamd SAMC21 SAMD21 SAMD51 SAME5x buses (i2c.c, sercom.c, spi.c) | 122-atsamd-timers2 | Kconfig builds link and simulated register traces match | M | |
+| 123 | 124-atsamd-transport1 | Stage Rust atsamd SAMC21 SAMD21 SAMD51 SAME5x transport (fdcan.c, serial.c, usbserial.c) | 123-atsamd-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 124 | 125-atsamd-drivers1 | Stage Rust atsamd SAMC21 SAMD21 SAMD51 SAME5x drivers (adc.c, chipid.c, gpio.c, gpio.h) | 124-atsamd-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 125 | 126-switch-atsamd | Enable verified atsamd candidates | 125-atsamd-drivers1 | Full parity gate passes before and after selection | S | |
+| 126 | 127-hc32f460-startup1 | Stage Rust hc32f460 serial startup (Kconfig, Makefile, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | M | |
+| 127 | 128-hc32f460-timers1 | Stage Rust hc32f460 serial timers (hard_pwm.c, interrupts.c) | 127-hc32f460-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 128 | 129-hc32f460-transport1 | Stage Rust hc32f460 serial transport (serial.c) | 128-hc32f460-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 129 | 130-hc32f460-drivers1 | Stage Rust hc32f460 serial drivers (adc.c, gpio.c, gpio.h) | 129-hc32f460-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 130 | 131-switch-hc32f460 | Enable verified hc32f460 candidates | 130-hc32f460-drivers1 | Full parity gate passes before and after selection | S | |
+| 131 | 132-lpc176x-startup1 | Stage Rust lpc176x 1768 1769 startup (Kconfig, Makefile, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | M | |
+| 132 | 133-lpc176x-timers1 | Stage Rust lpc176x 1768 1769 timers (hard_pwm.c) | 132-lpc176x-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 133 | 134-lpc176x-buses1 | Stage Rust lpc176x 1768 1769 buses (i2c.c, spi.c) | 133-lpc176x-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 134 | 135-lpc176x-transport1 | Stage Rust lpc176x 1768 1769 transport (can.c, serial.c, usb_cdc_ep.h, usbserial.c) | 134-lpc176x-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 135 | 136-lpc176x-drivers1 | Stage Rust lpc176x 1768 1769 drivers (adc.c, chipid.c, gpio.c, gpio.h) | 135-lpc176x-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 136 | 137-switch-lpc176x | Enable verified lpc176x candidates | 136-lpc176x-drivers1 | Full parity gate passes before and after selection | S | |
+| 137 | 138-rp2040-startup1 | Stage Rust rp2040 RP2040 RP235x startup (Kconfig, Makefile, bootrom.c, internal.h, main.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
+| 138 | 139-rp2040-startup2 | Stage Rust rp2040 RP2040 RP235x startup (rp2350_bootrom.c, rpxxxx_link.lds.S) | 138-rp2040-startup1 | Kconfig builds link and simulated register traces match | M | |
+| 139 | 140-rp2040-timers1 | Stage Rust rp2040 RP2040 RP235x timers (hard_pwm.c, timer.c, watchdog.c) | 139-rp2040-startup2 | Kconfig builds link and simulated register traces match | M | |
+| 140 | 141-rp2040-buses1 | Stage Rust rp2040 RP2040 RP235x buses (i2c.c, spi.c) | 140-rp2040-timers1 | Kconfig builds link and simulated register traces match | M | |
+| 141 | 142-rp2040-transport1 | Stage Rust rp2040 RP2040 RP235x transport (can.c, serial.c, usbserial.c) | 141-rp2040-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 142 | 143-rp2040-drivers1 | Stage Rust rp2040 RP2040 RP235x drivers (adc.c, chipid.c, gpio.c, gpio.h) | 142-rp2040-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 143 | 144-switch-rp2040 | Enable verified rp2040 candidates | 143-rp2040-drivers1 | Full parity gate passes before and after selection | S | |
+| 144 | 145-stm32-startup1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x startup (Kconfig, Makefile, dfu_reboot.c, internal.h, stm32f0.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
+| 145 | 146-stm32-startup2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x startup (stm32f1.c, stm32f4.c, stm32f7.c, stm32g0.c, stm32g4.c) | 145-stm32-startup1 | Kconfig builds link and simulated register traces match | L | |
+| 146 | 147-stm32-startup3 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x startup (stm32h7.c, stm32l4.c) | 146-stm32-startup2 | Kconfig builds link and simulated register traces match | M | |
+| 147 | 148-stm32-timers1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x timers (clockline.c, hard_pwm.c, stm32f0_timer.c, watchdog.c) | 147-stm32-startup3 | Kconfig builds link and simulated register traces match | M | |
+| 148 | 149-stm32-buses1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x buses (i2c.c, sdio.c, sdio.h, spi.c, stm32f0_i2c.c) | 148-stm32-timers1 | Kconfig builds link and simulated register traces match | L | |
+| 149 | 150-stm32-buses2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x buses (stm32h7_spi.c) | 149-stm32-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 150 | 151-stm32-transport1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x transport (can.c, fdcan.c, serial.c, stm32f0_serial.c, usbfs.c) | 150-stm32-buses2 | Kconfig builds link and simulated register traces match | L | |
+| 151 | 152-stm32-transport2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x transport (usbotg.c) | 151-stm32-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 152 | 153-stm32-drivers1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x drivers (adc.c, chipid.c, gpio.c, gpio.h, gpioperiph.c) | 152-stm32-transport2 | Kconfig builds link and simulated register traces match | L | |
+| 153 | 154-stm32-drivers2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x drivers (n32g45x_adc.c, stm32f0_adc.c, stm32h7_adc.c, stm32h7_gpio.c) | 153-stm32-drivers1 | Kconfig builds link and simulated register traces match | M | |
+| 154 | 155-switch-stm32 | Enable verified stm32 candidates | 154-stm32-drivers2 | Full parity gate passes before and after selection | S | |
 
 ## Review and replacement rules
 
@@ -308,3 +398,291 @@ the full paired comparison for every replacement.
 | klippy/toolhead.py | 011-motion-planner |
 | klippy/util.py | 006-reactor |
 | klippy/webhooks.py | 012-host-lifecycle |
+| src/Kconfig | 066-firmware-abi |
+| src/Makefile | 066-firmware-abi |
+| src/adccmds.c | 070-pin-commands |
+| src/ar100/Kconfig | 103-ar100-startup1 |
+| src/ar100/Makefile | 103-ar100-startup1 |
+| src/ar100/ar100.ld | 103-ar100-startup1 |
+| src/ar100/gpio.c | 106-ar100-drivers1 |
+| src/ar100/gpio.h | 106-ar100-drivers1 |
+| src/ar100/internal.h | 103-ar100-startup1 |
+| src/ar100/main.c | 103-ar100-startup1 |
+| src/ar100/serial.c | 105-ar100-transport1 |
+| src/ar100/serial.h | 105-ar100-transport1 |
+| src/ar100/timer.c | 104-ar100-timers1 |
+| src/ar100/timer.h | 104-ar100-timers1 |
+| src/ar100/util.c | 106-ar100-drivers1 |
+| src/ar100/util.h | 106-ar100-drivers1 |
+| src/atsam/Kconfig | 112-atsam-startup1 |
+| src/atsam/Makefile | 112-atsam-startup1 |
+| src/atsam/adc.c | 117-atsam-drivers1 |
+| src/atsam/chipid.c | 117-atsam-drivers1 |
+| src/atsam/fdcan.c | 116-atsam-transport1 |
+| src/atsam/gpio.c | 117-atsam-drivers1 |
+| src/atsam/gpio.h | 117-atsam-drivers1 |
+| src/atsam/hard_pwm.c | 114-atsam-timers1 |
+| src/atsam/i2c.c | 115-atsam-buses1 |
+| src/atsam/internal.h | 112-atsam-startup1 |
+| src/atsam/main.c | 112-atsam-startup1 |
+| src/atsam/sam3_usb.c | 116-atsam-transport1 |
+| src/atsam/sam4_cache.c | 112-atsam-startup1 |
+| src/atsam/sam4_usb.c | 116-atsam-transport1 |
+| src/atsam/sam4e_afec.c | 117-atsam-drivers1 |
+| src/atsam/sam4s_sysinit.c | 113-atsam-startup2 |
+| src/atsam/same70_afec.h | 118-atsam-drivers2 |
+| src/atsam/same70_i2c.h | 115-atsam-buses1 |
+| src/atsam/same70_link.lds.S | 113-atsam-startup2 |
+| src/atsam/same70_sysinit.c | 113-atsam-startup2 |
+| src/atsam/same70_usb.h | 116-atsam-transport1 |
+| src/atsam/serial.c | 116-atsam-transport1 |
+| src/atsam/spi.c | 115-atsam-buses1 |
+| src/atsamd/Kconfig | 120-atsamd-startup1 |
+| src/atsamd/Makefile | 120-atsamd-startup1 |
+| src/atsamd/adc.c | 125-atsamd-drivers1 |
+| src/atsamd/chipid.c | 125-atsamd-drivers1 |
+| src/atsamd/clock.c | 121-atsamd-timers1 |
+| src/atsamd/fdcan.c | 124-atsamd-transport1 |
+| src/atsamd/gpio.c | 125-atsamd-drivers1 |
+| src/atsamd/gpio.h | 125-atsamd-drivers1 |
+| src/atsamd/hard_pwm.c | 121-atsamd-timers1 |
+| src/atsamd/i2c.c | 123-atsamd-buses1 |
+| src/atsamd/internal.h | 120-atsamd-startup1 |
+| src/atsamd/main.c | 120-atsamd-startup1 |
+| src/atsamd/samc21_clock.c | 121-atsamd-timers1 |
+| src/atsamd/samd51_clock.c | 121-atsamd-timers1 |
+| src/atsamd/samd51_watchdog.c | 121-atsamd-timers1 |
+| src/atsamd/sercom.c | 123-atsamd-buses1 |
+| src/atsamd/serial.c | 124-atsamd-transport1 |
+| src/atsamd/spi.c | 123-atsamd-buses1 |
+| src/atsamd/timer.c | 122-atsamd-timers2 |
+| src/atsamd/usbserial.c | 124-atsamd-transport1 |
+| src/atsamd/watchdog.c | 122-atsamd-timers2 |
+| src/avr/Kconfig | 097-avr-startup1 |
+| src/avr/Makefile | 097-avr-startup1 |
+| src/avr/adc.c | 101-avr-drivers1 |
+| src/avr/gpio.c | 101-avr-drivers1 |
+| src/avr/gpio.h | 101-avr-drivers1 |
+| src/avr/hard_pwm.c | 098-avr-timers1 |
+| src/avr/i2c.c | 099-avr-buses1 |
+| src/avr/internal.h | 097-avr-startup1 |
+| src/avr/irq.h | 098-avr-timers1 |
+| src/avr/main.c | 097-avr-startup1 |
+| src/avr/pgm.h | 101-avr-drivers1 |
+| src/avr/serial.c | 100-avr-transport1 |
+| src/avr/spi.c | 099-avr-buses1 |
+| src/avr/timer.c | 098-avr-timers1 |
+| src/avr/usbserial.c | 100-avr-transport1 |
+| src/avr/watchdog.c | 098-avr-timers1 |
+| src/basecmd.c | 067-command-codec |
+| src/basecmd.h | 067-command-codec |
+| src/buttons.c | 078-panel-io |
+| src/byteorder.h | 066-firmware-abi |
+| src/command.c | 067-command-codec |
+| src/command.h | 067-command-codec |
+| src/compiler.h | 066-firmware-abi |
+| src/ctr.h | 066-firmware-abi |
+| src/debugcmds.c | 067-command-codec |
+| src/endstop.c | 069-trigger-timing |
+| src/generic/alloc.c | 079-generic-runtime1 |
+| src/generic/armcm_boot.c | 081-arm-startup1 |
+| src/generic/armcm_boot.h | 081-arm-startup1 |
+| src/generic/armcm_irq.c | 081-arm-startup1 |
+| src/generic/armcm_link.lds.S | 081-arm-startup1 |
+| src/generic/armcm_reset.c | 081-arm-startup1 |
+| src/generic/armcm_reset.h | 082-arm-startup2 |
+| src/generic/armcm_timer.c | 083-timer-irq |
+| src/generic/armcm_timer.h | 083-timer-irq |
+| src/generic/canbus.c | 084-can-framing |
+| src/generic/canbus.h | 084-can-framing |
+| src/generic/canserial.c | 084-can-framing |
+| src/generic/canserial.h | 084-can-framing |
+| src/generic/crc16_ccitt.c | 079-generic-runtime1 |
+| src/generic/gpio.h | 079-generic-runtime1 |
+| src/generic/io.h | 079-generic-runtime1 |
+| src/generic/irq.h | 079-generic-runtime1 |
+| src/generic/misc.h | 080-generic-runtime2 |
+| src/generic/pgm.h | 080-generic-runtime2 |
+| src/generic/serial_irq.c | 087-serial-irq |
+| src/generic/serial_irq.h | 087-serial-irq |
+| src/generic/timer_irq.c | 083-timer-irq |
+| src/generic/timer_irq.h | 083-timer-irq |
+| src/generic/usb_canbus.c | 085-usb-endpoints1 |
+| src/generic/usb_cdc.c | 085-usb-endpoints1 |
+| src/generic/usb_cdc.h | 085-usb-endpoints1 |
+| src/generic/usb_cdc_ep.h | 085-usb-endpoints1 |
+| src/generic/usbstd.h | 085-usb-endpoints1 |
+| src/generic/usbstd_cdc.h | 086-usb-endpoints2 |
+| src/gpiocmds.c | 070-pin-commands |
+| src/hc32f460/Kconfig | 127-hc32f460-startup1 |
+| src/hc32f460/Makefile | 127-hc32f460-startup1 |
+| src/hc32f460/adc.c | 130-hc32f460-drivers1 |
+| src/hc32f460/gpio.c | 130-hc32f460-drivers1 |
+| src/hc32f460/gpio.h | 130-hc32f460-drivers1 |
+| src/hc32f460/hard_pwm.c | 128-hc32f460-timers1 |
+| src/hc32f460/internal.h | 127-hc32f460-startup1 |
+| src/hc32f460/interrupts.c | 128-hc32f460-timers1 |
+| src/hc32f460/main.c | 127-hc32f460-startup1 |
+| src/hc32f460/serial.c | 129-hc32f460-transport1 |
+| src/i2c_software.c | 072-i2c-commands |
+| src/i2c_software.h | 072-i2c-commands |
+| src/i2ccmds.c | 072-i2c-commands |
+| src/i2ccmds.h | 072-i2c-commands |
+| src/initial_pins.c | 070-pin-commands |
+| src/initial_pins.h | 070-pin-commands |
+| src/lcd_hd44780.c | 078-panel-io |
+| src/lcd_st7920.c | 078-panel-io |
+| src/linux/Kconfig | 091-linux-startup1 |
+| src/linux/Makefile | 091-linux-startup1 |
+| src/linux/analog.c | 095-linux-drivers1 |
+| src/linux/console.c | 094-linux-transport1 |
+| src/linux/gpio.c | 095-linux-drivers1 |
+| src/linux/gpio.h | 095-linux-drivers1 |
+| src/linux/hard_pwm.c | 092-linux-timers1 |
+| src/linux/i2c.c | 093-linux-buses1 |
+| src/linux/internal.h | 091-linux-startup1 |
+| src/linux/main.c | 091-linux-startup1 |
+| src/linux/pca9685.c | 095-linux-drivers1 |
+| src/linux/sensor_ds18b20.c | 095-linux-drivers1 |
+| src/linux/spidev.c | 093-linux-buses1 |
+| src/linux/timer.c | 092-linux-timers1 |
+| src/linux/watchdog.c | 092-linux-timers1 |
+| src/lpc176x/Kconfig | 132-lpc176x-startup1 |
+| src/lpc176x/Makefile | 132-lpc176x-startup1 |
+| src/lpc176x/adc.c | 136-lpc176x-drivers1 |
+| src/lpc176x/can.c | 135-lpc176x-transport1 |
+| src/lpc176x/chipid.c | 136-lpc176x-drivers1 |
+| src/lpc176x/gpio.c | 136-lpc176x-drivers1 |
+| src/lpc176x/gpio.h | 136-lpc176x-drivers1 |
+| src/lpc176x/hard_pwm.c | 133-lpc176x-timers1 |
+| src/lpc176x/i2c.c | 134-lpc176x-buses1 |
+| src/lpc176x/internal.h | 132-lpc176x-startup1 |
+| src/lpc176x/main.c | 132-lpc176x-startup1 |
+| src/lpc176x/serial.c | 135-lpc176x-transport1 |
+| src/lpc176x/spi.c | 134-lpc176x-buses1 |
+| src/lpc176x/usb_cdc_ep.h | 135-lpc176x-transport1 |
+| src/lpc176x/usbserial.c | 135-lpc176x-transport1 |
+| src/neopixel.c | 078-panel-io |
+| src/pru/Kconfig | 108-pru-startup1 |
+| src/pru/Makefile | 108-pru-startup1 |
+| src/pru/adc.c | 109-pru-drivers1 |
+| src/pru/gpio.c | 109-pru-drivers1 |
+| src/pru/gpio.h | 109-pru-drivers1 |
+| src/pru/intc_map_0.h | 109-pru-drivers1 |
+| src/pru/internal.h | 108-pru-startup1 |
+| src/pru/main.c | 108-pru-startup1 |
+| src/pru/pru.lds | 108-pru-startup1 |
+| src/pru/pru0.c | 109-pru-drivers1 |
+| src/pru/resource_table.h | 110-pru-drivers2 |
+| src/pulse_counter.c | 078-panel-io |
+| src/pwmcmds.c | 070-pin-commands |
+| src/rp2040/Kconfig | 138-rp2040-startup1 |
+| src/rp2040/Makefile | 138-rp2040-startup1 |
+| src/rp2040/adc.c | 143-rp2040-drivers1 |
+| src/rp2040/bootrom.c | 138-rp2040-startup1 |
+| src/rp2040/can.c | 142-rp2040-transport1 |
+| src/rp2040/chipid.c | 143-rp2040-drivers1 |
+| src/rp2040/gpio.c | 143-rp2040-drivers1 |
+| src/rp2040/gpio.h | 143-rp2040-drivers1 |
+| src/rp2040/hard_pwm.c | 140-rp2040-timers1 |
+| src/rp2040/i2c.c | 141-rp2040-buses1 |
+| src/rp2040/internal.h | 138-rp2040-startup1 |
+| src/rp2040/main.c | 138-rp2040-startup1 |
+| src/rp2040/rp2350_bootrom.c | 139-rp2040-startup2 |
+| src/rp2040/rpxxxx_link.lds.S | 139-rp2040-startup2 |
+| src/rp2040/serial.c | 142-rp2040-transport1 |
+| src/rp2040/spi.c | 141-rp2040-buses1 |
+| src/rp2040/timer.c | 140-rp2040-timers1 |
+| src/rp2040/usbserial.c | 142-rp2040-transport1 |
+| src/rp2040/watchdog.c | 140-rp2040-timers1 |
+| src/sched.c | 068-scheduler |
+| src/sched.h | 068-scheduler |
+| src/sdiocmds.c | 073-sd-and-uart |
+| src/sdiocmds.h | 073-sd-and-uart |
+| src/sensor_ads1220.c | 075-sensor-sampling1 |
+| src/sensor_ads131m0x.c | 075-sensor-sampling1 |
+| src/sensor_adxl345.c | 075-sensor-sampling1 |
+| src/sensor_angle.c | 075-sensor-sampling1 |
+| src/sensor_bmi160.c | 075-sensor-sampling1 |
+| src/sensor_bulk.c | 074-sensor-buffers |
+| src/sensor_bulk.h | 074-sensor-buffers |
+| src/sensor_cs1237.c | 076-sensor-sampling2 |
+| src/sensor_hx71x.c | 076-sensor-sampling2 |
+| src/sensor_icm20948.c | 076-sensor-sampling2 |
+| src/sensor_ldc1612.c | 076-sensor-sampling2 |
+| src/sensor_lis2dw.c | 076-sensor-sampling2 |
+| src/sensor_mpu9250.c | 077-sensor-sampling3 |
+| src/simulator/Kconfig | 088-host-simulator1 |
+| src/simulator/Makefile | 088-host-simulator1 |
+| src/simulator/gpio.c | 088-host-simulator1 |
+| src/simulator/main.c | 088-host-simulator1 |
+| src/simulator/serial.c | 088-host-simulator1 |
+| src/simulator/timer.c | 089-host-simulator2 |
+| src/sos_filter.c | 074-sensor-buffers |
+| src/sos_filter.h | 074-sensor-buffers |
+| src/spi_software.c | 071-spi-commands |
+| src/spi_software.h | 071-spi-commands |
+| src/spicmds.c | 071-spi-commands |
+| src/spicmds.h | 071-spi-commands |
+| src/stepper.c | 068-scheduler |
+| src/stepper.h | 068-scheduler |
+| src/stm32/Kconfig | 145-stm32-startup1 |
+| src/stm32/Makefile | 145-stm32-startup1 |
+| src/stm32/adc.c | 153-stm32-drivers1 |
+| src/stm32/can.c | 151-stm32-transport1 |
+| src/stm32/chipid.c | 153-stm32-drivers1 |
+| src/stm32/clockline.c | 148-stm32-timers1 |
+| src/stm32/dfu_reboot.c | 145-stm32-startup1 |
+| src/stm32/fdcan.c | 151-stm32-transport1 |
+| src/stm32/gpio.c | 153-stm32-drivers1 |
+| src/stm32/gpio.h | 153-stm32-drivers1 |
+| src/stm32/gpioperiph.c | 153-stm32-drivers1 |
+| src/stm32/hard_pwm.c | 148-stm32-timers1 |
+| src/stm32/i2c.c | 149-stm32-buses1 |
+| src/stm32/internal.h | 145-stm32-startup1 |
+| src/stm32/n32g45x_adc.c | 154-stm32-drivers2 |
+| src/stm32/sdio.c | 149-stm32-buses1 |
+| src/stm32/sdio.h | 149-stm32-buses1 |
+| src/stm32/serial.c | 151-stm32-transport1 |
+| src/stm32/spi.c | 149-stm32-buses1 |
+| src/stm32/stm32f0.c | 145-stm32-startup1 |
+| src/stm32/stm32f0_adc.c | 154-stm32-drivers2 |
+| src/stm32/stm32f0_i2c.c | 149-stm32-buses1 |
+| src/stm32/stm32f0_serial.c | 151-stm32-transport1 |
+| src/stm32/stm32f0_timer.c | 148-stm32-timers1 |
+| src/stm32/stm32f1.c | 146-stm32-startup2 |
+| src/stm32/stm32f4.c | 146-stm32-startup2 |
+| src/stm32/stm32f7.c | 146-stm32-startup2 |
+| src/stm32/stm32g0.c | 146-stm32-startup2 |
+| src/stm32/stm32g4.c | 146-stm32-startup2 |
+| src/stm32/stm32h7.c | 147-stm32-startup3 |
+| src/stm32/stm32h7_adc.c | 154-stm32-drivers2 |
+| src/stm32/stm32h7_gpio.c | 154-stm32-drivers2 |
+| src/stm32/stm32h7_spi.c | 150-stm32-buses2 |
+| src/stm32/stm32l4.c | 147-stm32-startup3 |
+| src/stm32/usbfs.c | 151-stm32-transport1 |
+| src/stm32/usbotg.c | 152-stm32-transport2 |
+| src/stm32/watchdog.c | 148-stm32-timers1 |
+| src/thermocouple.c | 077-sensor-sampling3 |
+| src/tmcuart.c | 073-sd-and-uart |
+| src/trigger_analog.c | 069-trigger-timing |
+| src/trigger_analog.h | 069-trigger-timing |
+| src/trsync.c | 069-trigger-timing |
+| src/trsync.h | 069-trigger-timing |
+
+## Local prerequisites
+
+Every Kconfig variant inherits its family rows, including configurations
+without a test/configs sample. The owner supplies all missing tools locally.
+002 needs the entire upstream reference matrix before capture is complete.
+
+| Check | Requires | Result | First item | Owner action |
+| --- | --- | --- | --- | --- |
+| Syntax, index, unit, packet | Python 3.14.11 stdlib, git, GNU make | Available | 002-capture | Keep Python 2 stepstats.py outside Python 3 syntax |
+| Helper object | cc | Probe pending | 002-capture | Keep host compiler |
+| ARM object and boards | arm-none-eabi-gcc and binutils | Probe pending | 002-capture | Supply cross tools |
+| AVR dictionaries | avr-gcc and binutils | BLOCKED | 002-capture | Supply AVR tools |
+| PRU dictionary | pru-gcc and binutils | BLOCKED | 002-capture | Supply PRU tools |
+| AR100 dictionary | or1k-elf-gcc and binutils | BLOCKED | 002-capture | Supply OR1K tools |
+| Imports and batch | ci_build/python-env and python2-env, scripts/klippy-requirements.txt and fresh batch dictionaries | BLOCKED | 002-capture | Prepare both environments with greenlet, pyserial, python-can, Jinja2 and remaining pins |
+| Candidate adapter | cargo 1.93.1 and rustc 1.93.1 | Versions only | 004-harness | Run cargo test --offline when crate exists |
