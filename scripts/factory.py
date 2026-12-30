@@ -25,7 +25,28 @@ def tests():
     return f'{result.testsRun} tests'
 
 
+def packet(smoke=False, expected=8):
+    from klippy.msgproto import MessageParser
+    parser = MessageParser()
+    frame = [8, 16, 1, 0, 40, 94, 159, 126]
+    length = parser.check_packet(frame)
+    fields = parser.parse(frame)
+    if length != expected or fields != {
+            '#name': 'identify', 'offset': 0, 'count': 40}:
+        raise ValueError((length, fields))
+    result = f'identify offset=0 count=40 length={length}'
+    if smoke:
+        frame[4] ^= 1
+        if parser.check_packet(frame) != -1:
+            raise ValueError('corrupt packet accepted')
+        result += ', corrupted copy rejected'
+    return result
+
+
 if __name__ == '__main__':
+    if sys.argv[1] in ('run', 'smoke'):
+        print('PASS', sys.argv[1], packet(sys.argv[1] == 'smoke'))
+        sys.exit(0)
     if sys.argv[1] != 'ci-fast':
         sys.exit('FAIL unsupported goal')
     print('PASS backlog', check())
