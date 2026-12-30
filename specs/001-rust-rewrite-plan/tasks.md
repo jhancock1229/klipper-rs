@@ -21,6 +21,10 @@ Check: Run make run and make smoke in a clean checkout without .config or out/. 
 Criteria: AC1, AC2, AC3, AC5, AC6, AC7
 Check: Run make ci-fast and confirm it reports source and test counts. Run make ci-fast PYTHON=false and require nonzero status. Verify mixed goals are rejected before firmware setup in a disposable checkout.
 
-## T6. Implement broader ci and reconcile documented results
+## T6. Implement ci and ci-full with shared checks and distinct exit policies
 Criteria: AC4, AC5, AC6, AC7, AC8
-Check: Run make ci and compare reported scopes with scripts/ci-build.sh. Confirm host and ARM work runs independently of AVR and Python package blocks. Require nonzero status for any block or failure. Run make ci-fast including driver tests for all-pass, missing tool, empty inputs, failed subprocess and stale dictionary cases. Update the matrix from actual results. Inspect git diff dev and git status --short for preserved notices, COPYING, upstream tests and build state. Verify git rev-parse master matches its pre-work value.
+Check: Run make ci-fast including driver tests for both modes. Require identical check lists and totals, both zero on complete success, only ci zero with passes and a missing tool, and both nonzero for failed subprocesses even alongside blocks. Test empty discovery, stale dictionaries and missing outputs. Verify independent checks still run and blocked consumers never count as passes.
+
+## T7. Reconcile the prerequisite matrix with local verification results
+Criteria: AC1, AC2, AC5, AC6, AC7, AC8
+Check: Run make ci and make ci-full offline and compare both reports with scripts/ci-build.sh and the matrix. With only prerequisite gaps, require ci to exit zero and ci-full nonzero. Verify host and ARM work runs independently of AVR and Python package blocks. Compare the first table with the Factory View column order and item sequence. Run make ci-fast after updating the matrix. Inspect git diff dev and git status --short for preserved notices, COPYING, upstream tests and build state. Verify git rev-parse master matches its pre-work value.
