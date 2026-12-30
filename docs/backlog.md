@@ -28,8 +28,8 @@
 | 24 | 025-axis-models2 | Stage Rust axis models (deltesian, extruder, generic_cartesian, hybrid_corexy, hybrid_corexz) | 024-axis-models1 | Paired batch and module replay match outputs and MCU bytes | L | |
 | 25 | 026-axis-models3 | Stage Rust axis models (idex_modes, kinematic_stepper, none, polar, rotary_delta) | 025-axis-models2 | Paired batch and module replay match outputs and MCU bytes | L | |
 | 26 | 027-axis-models4 | Stage Rust axis models (winch) | 026-axis-models3 | Paired batch and module replay match outputs and MCU bytes | M | |
-| 27 | 028-display1 | Stage Rust display (__init__, aip31068_spi, display, display, font8x14) | 027-axis-models4 | Paired batch and module replay match outputs and MCU bytes | L | |
-| 28 | 029-display2 | Stage Rust display (hd44780, menu, menu, menu_keys, st7920) | 028-display1 | Paired batch and module replay match outputs and MCU bytes | L | |
+| 27 | 028-display1 | Stage Rust display (__init__, aip31068_spi, display.cfg, display.py, font8x14) | 027-axis-models4 | Paired batch and module replay match outputs and MCU bytes | L | |
+| 28 | 029-display2 | Stage Rust display (hd44780, menu.cfg, menu.py, menu_keys, st7920) | 028-display1 | Paired batch and module replay match outputs and MCU bytes | L | |
 | 29 | 030-display3 | Stage Rust display (uc1701, display_status) | 029-display2 | Paired batch and module replay match outputs and MCU bytes | M | |
 | 30 | 031-stepper-drivers1 | Stage Rust stepper drivers (tmc, tmc2130, tmc2208, tmc2209, tmc2240) | 030-display3 | Paired batch and module replay match outputs and MCU bytes | L | |
 | 31 | 032-stepper-drivers2 | Stage Rust stepper drivers (tmc2660, tmc5160, tmc5262, tmc_uart) | 031-stepper-drivers1 | Paired batch and module replay match outputs and MCU bytes | M | |
@@ -80,13 +80,13 @@
 | 76 | 077-sensor-sampling3 | Stage Rust sensor sampling (sensor_mpu9250, thermocouple) | 076-sensor-sampling2 | Simulator replay matches reference events and wire bytes | M | |
 | 77 | 078-panel-io | Stage Rust panel IO | 077-sensor-sampling3 | Simulator replay matches reference events and wire bytes | L | |
 | 78 | 079-generic-runtime1 | Stage Rust generic runtime (alloc, crc16_ccitt, gpio, io, irq) | 078-panel-io | Simulator replay matches reference events and wire bytes | L | |
-| 79 | 080-generic-runtime2 | Stage Rust generic runtime (misc, pgm) | 079-generic-runtime1 | Simulator replay matches reference events and wire bytes | M | |
-| 80 | 081-arm-startup1 | Stage Rust ARM startup (armcm_boot, armcm_boot, armcm_irq, armcm_link.lds, armcm_reset) | 080-generic-runtime2 | Simulator replay matches reference events and wire bytes | L | |
-| 81 | 082-arm-startup2 | Stage Rust ARM startup (armcm_reset) | 081-arm-startup1 | Simulator replay matches reference events and wire bytes | M | |
+| 79 | 080-generic-runtime2 | Bind Rust generic runtime to misc.h and pgm.h | 079-generic-runtime1 | Simulator replay matches reference events and wire bytes | M | |
+| 80 | 081-arm-startup1 | Stage Rust ARM startup (armcm_boot.c, armcm_boot.h, armcm_irq, armcm_link.lds.S, armcm_reset.c) | 080-generic-runtime2 | Simulator replay matches reference events and wire bytes | L | |
+| 81 | 082-arm-startup2 | Bind ARM reset declarations to the Rust startup code | 081-arm-startup1 | Simulator replay matches reference events and wire bytes | M | |
 | 82 | 083-timer-irq | Stage Rust timer IRQ | 082-arm-startup2 | Simulator replay matches reference events and wire bytes | M | |
 | 83 | 084-can-framing | Stage Rust CAN framing | 083-timer-irq | Simulator replay matches reference events and wire bytes | M | |
-| 84 | 085-usb-endpoints1 | Stage Rust USB endpoints (usb_canbus, usb_cdc, usb_cdc, usb_cdc_ep, usbstd) | 084-can-framing | Simulator replay matches reference events and wire bytes | L | |
-| 85 | 086-usb-endpoints2 | Stage Rust USB endpoints (usbstd_cdc) | 085-usb-endpoints1 | Simulator replay matches reference events and wire bytes | M | |
+| 84 | 085-usb-endpoints1 | Stage Rust USB endpoints (usb_canbus, usb_cdc.c, usb_cdc.h, usb_cdc_ep, usbstd) | 084-can-framing | Simulator replay matches reference events and wire bytes | L | |
+| 85 | 086-usb-endpoints2 | Check Rust CDC descriptors against usbstd_cdc.h | 085-usb-endpoints1 | Simulator replay matches reference events and wire bytes | M | |
 | 86 | 087-serial-irq | Stage Rust serial IRQ | 086-usb-endpoints2 | Simulator replay matches reference events and wire bytes | M | |
 | 87 | 088-host-simulator1 | Stage Rust host simulator (Kconfig, Makefile, gpio, main, serial) | 087-serial-irq | Simulator replay matches reference events and wire bytes | L | |
 | 88 | 089-host-simulator2 | Stage Rust host simulator (timer) | 088-host-simulator1 | Simulator replay matches reference events and wire bytes | M | |
@@ -145,16 +145,16 @@
 | 141 | 142-rp2040-transport1 | Stage Rust rp2040 RP2040 RP235x transport (can.c, serial.c, usbserial.c) | 141-rp2040-buses1 | Kconfig builds link and simulated register traces match | M | |
 | 142 | 143-rp2040-drivers1 | Stage Rust rp2040 RP2040 RP235x drivers (adc.c, chipid.c, gpio.c, gpio.h) | 142-rp2040-transport1 | Kconfig builds link and simulated register traces match | M | |
 | 143 | 144-switch-rp2040 | Enable verified rp2040 candidates | 143-rp2040-drivers1 | Full parity gate passes before and after selection | S | |
-| 144 | 145-stm32-startup1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x startup (Kconfig, Makefile, dfu_reboot.c, internal.h, stm32f0.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
-| 145 | 146-stm32-startup2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x startup (stm32f1.c, stm32f4.c, stm32f7.c, stm32g0.c, stm32g4.c) | 145-stm32-startup1 | Kconfig builds link and simulated register traces match | L | |
-| 146 | 147-stm32-startup3 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x startup (stm32h7.c, stm32l4.c) | 146-stm32-startup2 | Kconfig builds link and simulated register traces match | M | |
-| 147 | 148-stm32-timers1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x timers (clockline.c, hard_pwm.c, stm32f0_timer.c, watchdog.c) | 147-stm32-startup3 | Kconfig builds link and simulated register traces match | M | |
-| 148 | 149-stm32-buses1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x buses (i2c.c, sdio.c, sdio.h, spi.c, stm32f0_i2c.c) | 148-stm32-timers1 | Kconfig builds link and simulated register traces match | L | |
-| 149 | 150-stm32-buses2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x buses (stm32h7_spi.c) | 149-stm32-buses1 | Kconfig builds link and simulated register traces match | M | |
-| 150 | 151-stm32-transport1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x transport (can.c, fdcan.c, serial.c, stm32f0_serial.c, usbfs.c) | 150-stm32-buses2 | Kconfig builds link and simulated register traces match | L | |
-| 151 | 152-stm32-transport2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x transport (usbotg.c) | 151-stm32-transport1 | Kconfig builds link and simulated register traces match | M | |
-| 152 | 153-stm32-drivers1 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x drivers (adc.c, chipid.c, gpio.c, gpio.h, gpioperiph.c) | 152-stm32-transport2 | Kconfig builds link and simulated register traces match | L | |
-| 153 | 154-stm32-drivers2 | Stage Rust stm32 F0 F1 F4 F7 G0 G4 H7 L4 N32G45x drivers (n32g45x_adc.c, stm32f0_adc.c, stm32h7_adc.c, stm32h7_gpio.c) | 153-stm32-drivers1 | Kconfig builds link and simulated register traces match | M | |
+| 144 | 145-stm32-startup1 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x startup (Kconfig, Makefile, dfu_reboot.c, internal.h, stm32f0.c) | 090-switch-simulator | Kconfig builds link and simulated register traces match | L | |
+| 145 | 146-stm32-startup2 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x startup (stm32f1.c, stm32f4.c, stm32f7.c, stm32g0.c, stm32g4.c) | 145-stm32-startup1 | Kconfig builds link and simulated register traces match | L | |
+| 146 | 147-stm32-startup3 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x startup (stm32h7.c, stm32l4.c) | 146-stm32-startup2 | Kconfig builds link and simulated register traces match | M | |
+| 147 | 148-stm32-timers1 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x timers (clockline.c, hard_pwm.c, stm32f0_timer.c, watchdog.c) | 147-stm32-startup3 | Kconfig builds link and simulated register traces match | M | |
+| 148 | 149-stm32-buses1 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x buses (i2c.c, sdio.c, sdio.h, spi.c, stm32f0_i2c.c) | 148-stm32-timers1 | Kconfig builds link and simulated register traces match | L | |
+| 149 | 150-stm32-buses2 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x buses (stm32h7_spi.c) | 149-stm32-buses1 | Kconfig builds link and simulated register traces match | M | |
+| 150 | 151-stm32-transport1 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x transport (can.c, fdcan.c, serial.c, stm32f0_serial.c, usbfs.c) | 150-stm32-buses2 | Kconfig builds link and simulated register traces match | L | |
+| 151 | 152-stm32-transport2 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x transport (usbotg.c) | 151-stm32-transport1 | Kconfig builds link and simulated register traces match | M | |
+| 152 | 153-stm32-drivers1 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x drivers (adc.c, chipid.c, gpio.c, gpio.h, gpioperiph.c) | 152-stm32-transport2 | Kconfig builds link and simulated register traces match | L | |
+| 153 | 154-stm32-drivers2 | Stage Rust stm32 F0 F1 F2 F4 F7 G0 G4 H7 L4 N32G45x drivers (n32g45x_adc.c, stm32f0_adc.c, stm32h7_adc.c, stm32h7_gpio.c) | 153-stm32-drivers1 | Kconfig builds link and simulated register traces match | M | |
 | 154 | 155-switch-stm32 | Enable verified stm32 candidates | 154-stm32-drivers2 | Full parity gate passes before and after selection | S | |
 
 ## Review and replacement rules
@@ -181,6 +181,26 @@ keys and reject missing, duplicate or extra evidence. Simulate uncovered
 behavior and compare event traces. A failed suite, any block, incomplete
 evidence or one differing byte forbids switching. Require make ci-full and
 the full paired comparison for every replacement.
+
+## Processor coverage
+
+Each entry starts the family work for all processor choices in its Kconfig.
+Follow that family through its switch, exercising each supported transport,
+clock and pin selection in simulation. Extend the reference fixtures for
+choices absent from test/configs before enabling them. A build of one
+choice supplies evidence only for that configuration.
+
+- 103-ar100-startup1 covers ar100.
+- 112-atsam-startup1 covers SAM3X8E, SAM3X8C, SAM4S8C, SAM4E8E, SAME70Q20B.
+- 120-atsamd-startup1 covers SAMC21G18, SAMD21G18, SAMD21E18, SAMD21J18, SAMD21E15, SAMD51G19, SAMD51J19, SAMD51N19, SAMD51P20, SAME51J19, SAME51N19, SAME54P20.
+- 097-avr-startup1 covers atmega2560, atmega1280, at90usb1286, at90usb646, atmega32u4, atmega1284p, atmega644p, atmega328p, atmega328, atmega168, lgt8f328p.
+- 127-hc32f460-startup1 covers hc32f460.
+- 091-linux-startup1 covers linux.
+- 132-lpc176x-startup1 covers LPC1768, LPC1769.
+- 108-pru-startup1 covers pru.
+- 138-rp2040-startup1 covers RP2040, RP2350.
+- 088-host-simulator1 covers simulator.
+- 145-stm32-startup1 covers STM32F103, STM32F207, STM32F401, STM32F405, STM32F407, STM32F429, STM32F446, STM32F765, STM32F031, STM32F042, STM32F070, STM32F072, STM32G070, STM32G071, STM32G0B0, STM32G0B1, STM32G431, STM32G474, STM32H723, STM32H743, STM32H750, STM32L412, N32G452, N32G455.
 
 ## Source index
 
@@ -678,11 +698,31 @@ without a test/configs sample. The owner supplies all missing tools locally.
 
 | Check | Requires | Result | First item | Owner action |
 | --- | --- | --- | --- | --- |
-| Syntax, index, unit, packet | Python 3.14.11 stdlib, git, GNU make | Available | 002-capture | Keep Python 2 stepstats.py outside Python 3 syntax |
-| Helper object | cc | Probe pending | 002-capture | Keep host compiler |
-| ARM object and boards | arm-none-eabi-gcc and binutils | Probe pending | 002-capture | Supply cross tools |
-| AVR dictionaries | avr-gcc and binutils | BLOCKED | 002-capture | Supply AVR tools |
-| PRU dictionary | pru-gcc and binutils | BLOCKED | 002-capture | Supply PRU tools |
-| AR100 dictionary | or1k-elf-gcc and binutils | BLOCKED | 002-capture | Supply OR1K tools |
-| Imports and batch | ci_build/python-env and python2-env, scripts/klippy-requirements.txt and fresh batch dictionaries | BLOCKED | 002-capture | Prepare both environments with greenlet, pyserial, python-can, Jinja2 and remaining pins |
-| Candidate adapter | cargo 1.93.1 and rustc 1.93.1 | Versions only | 004-harness | Run cargo test --offline when crate exists |
+| Syntax, index and unit tests | Python 3.14.11 standard library, git, GNU make | PASS, 218 sources and 9 tests | 002-capture | Keep the legacy Python 2 stepstats.py outside the Python 3 check |
+| run and smoke | Python 3.14.11 standard library | PASS, identify length 8 and corrupt frame rejected | 002-capture | Keep the packet fixture |
+| Tracked snapshot and whitespace | git, Bash, find, xargs, python3 | PASS | 002-capture | Keep upstream checks |
+| Helper object | cc | PASS klippy/chelper/trapq.c | 002-capture | Keep host compiler |
+| ARM object | arm-none-eabi-gcc | PASS src/generic/crc16_ccitt.c | 002-capture | Keep ARM compiler |
+| ARM firmware, size, division and dictionaries | ARM GNU toolchain including cpp, readelf, objdump and size, g++ for RP, python3 | PASS all 31 ARM fixtures | 002-capture | Keep matching cross tools |
+| Seven AVR configurations | avr-gcc and AVR binutils | BLOCKED at90usb1286, atmega1280, atmega1284p, atmega2560, atmega328, atmega644p and lgt8f328p dictionaries | 002-capture | Supply AVR compiler, libc and binutils |
+| PRU | pru-gcc and PRU binutils | BLOCKED pru.dict | 002-capture | Supply PRU tools on PATH or in ci_build/pru-elf/bin |
+| AR100 | or1k-elf-gcc and OR1K binutils | BLOCKED ar100.dict | 002-capture | Supply OR1K tools on PATH or in ci_build/or1k-elf/bin |
+| Host simulator and linuxprocess | Native GNU compiler, objcopy, readelf, Linux headers and libraries for linuxprocess | BLOCKED both dictionaries, missing native objcopy and readelf on macOS | 002-capture | Provide compatible native tools and Linux build environment |
+| Klippy imports | ci_build/python-env/bin/python and ci_build/python2-env/bin/python with scripts/klippy-requirements.txt | BLOCKED both environments absent | 002-capture | Prepare Python 3 and Python 2 environments including greenlet, pyserial, python-can, Jinja2 and remaining pins |
+| Upstream batch | Both import checks, scripts/tests-requirements.txt and fresh dictionaries per MCU | BLOCKED 38 test files per interpreter | 002-capture | Supply SciPy and restore the missing toolchains before full replay |
+| Candidate adapter | cargo 1.93.1 and rustc 1.93.1 | Versions only, no Rust build | 004-harness | Run cargo test --offline when the crate exists |
+
+### Reading the reports
+
+Run make ci-fast before committing. Use make run for the in-memory identify
+exchange and make smoke for its corruption check. The broad goals share one
+check list. On this macOS checkout, make ci reported 135 passes, zero failures
+and 122 blocks. Of 42 builds, 31 produced fresh dictionaries and passed size
+and division checks. The other 11 blocked their own build, dictionary, size
+and division checks (44 blocks). Two unavailable interpreters blocked both
+imports and 38 batch files per interpreter (78 blocks). A missing dictionary
+also blocks any file using it, including secondary MCUs.
+
+Only make ci tolerates blocks alongside passes. Any failure makes both broad
+goals fail. Use make ci-full for complete evidence before replacement.
+The version probes for cargo and rustc establish availability only.
