@@ -5,6 +5,30 @@ import unittest
 
 
 class Driver(unittest.TestCase):
+    def test_build_discards_unconfigured_board(self):
+        from unittest.mock import patch
+        from scripts.factory import build
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            config = Path('sim.config')
+            (root / config).write_text('CONFIG_MACH_SIMU=y\n')
+            # Model make 3.81 treating the first board link as up to date.
+            (root / 'src/simu').mkdir(parents=True)
+            (root / 'Makefile').write_text(
+                'olddefconfig:\n'
+                '\tmkdir out && ln -s ../src out/board\n'
+                'all:\n'
+                '\tmkdir -p out\n'
+                '\ttest -L out/board || ln -s ../src/simu out/board\n'
+                '\techo elf > out/klipper.elf\n'
+                '\techo dict > out/klipper.dict\n')
+            with patch('scripts.factory.shutil.which',
+                       return_value='/usr/bin/true'):
+                work, _, _ = build(root, config)
+            self.assertEqual((work / 'out/board').resolve(),
+                             (root / 'src/simu').resolve())
+
     def test_policy(self):
         from scripts.factory import Report, command, tools
         report = Report(emit=lambda *args, **kwargs: None)

@@ -185,8 +185,12 @@ def build(root, config):
     for tool in ('readelf', 'objdump'):
         (work / tool).symlink_to(shutil.which(prefix + tool, path=search))
     env['PATH'] = str(work) + os.pathsep + search
-    for goal in ('olddefconfig', 'all'):
-        command(['make', '-j4', 'CPP=' + prefix + 'cpp', goal], work, env)
+    make = ['make', '-j4', 'CPP=' + prefix + 'cpp']
+    command(make + ['olddefconfig'], work, env)
+    # Make 3.81 can reuse a board link created before .config was complete
+    # when both timestamps fall in the same second.
+    shutil.rmtree(work / 'out', ignore_errors=True)
+    command(make + ['all'], work, env)
     required(work / 'out/klipper.elf')
     required(work / 'out/klipper.dict')
     return work, env, prefix

@@ -698,7 +698,7 @@ without a test/configs sample. The owner supplies all missing tools locally.
 
 | Check | Requires | Result | First item | Owner action |
 | --- | --- | --- | --- | --- |
-| Syntax, index and unit tests | Python 3.14.11 standard library, git, GNU make | PASS, 218 sources and 9 tests | 002-capture | Keep the legacy Python 2 stepstats.py outside the Python 3 check |
+| Syntax, index and unit tests | Python 3.14.11 standard library, git, GNU make | PASS, 218 sources and 10 tests | 002-capture | Keep the legacy Python 2 stepstats.py outside the Python 3 check |
 | run and smoke | Python 3.14.11 standard library | PASS, identify length 8 and corrupt frame rejected | 002-capture | Keep the packet fixture |
 | Tracked snapshot and whitespace | git, Bash, find, xargs, python3 | PASS | 002-capture | Keep upstream checks |
 | Helper object | cc | PASS klippy/chelper/trapq.c | 002-capture | Keep host compiler |
